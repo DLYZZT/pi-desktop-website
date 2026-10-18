@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import { whatsNew, advancedSettings, releaseImprovements, historyBackup } from "../../data/whats-new";
+import { releaseHighlights, releaseSummary, releaseFixes, shellGuide, modelRecoveryGuide, openRouterNote } from "../../data/release-0.4.1";
 import { RELEASE_VERSION, RELEASE_URL } from "../../data/release";
 import { localizedPath } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -17,10 +18,39 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
     <div class="container">
       <div class="cl-list">
+        <article class="cl-card" id="v0-4-1">
+          <div class="cl-head">
+            <span class="cl-tag" translate="no">v{RELEASE_VERSION}</span>
+            <span class="cl-latest">Latest</span>
+            <time class="cl-date" datetime="2026-10-17T19:43:41-07:00">2026-10-17</time>
+          </div>
+          <p>{releaseSummary}</p>
+          {releaseHighlights.map((feature) => (
+            <>
+              <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />{feature.title}</h2>
+              <p>{feature.description}</p>
+              <a href={localizedPath("en", `docs/#${feature.id}`)}>Learn how to use it</a>
+            </>
+          ))}
+          <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />Reliability improvements</h2>
+          <ul>{releaseFixes.map((item) => <li>{item}</li>)}</ul>
+          <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />Notes</h2>
+          <ul>
+            <li>{shellGuide[0]}</li>
+            <li>{shellGuide[2]}</li>
+            <li>{shellGuide[3]}</li>
+            <li>{modelRecoveryGuide[0]}</li>
+            <li>{modelRecoveryGuide[1]}</li>
+            <li>{modelRecoveryGuide[2]}</li>
+            <li>{openRouterNote}</li>
+            <li>The Windows installer remains an Unsigned Beta, and Linux AppImage updates remain manual.</li>
+          </ul>
+          <a class="btn btn-secondary" href={RELEASE_URL} target="_blank" rel="noopener noreferrer">Full release notes on GitHub<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+        </article>
+
         <article class="cl-card" id="v0-4-0">
           <div class="cl-head">
-            <span class="cl-tag">v{RELEASE_VERSION}</span>
-            <span class="cl-latest">Latest</span>
+            <span class="cl-tag">v0.4.0</span>
             <time class="cl-date" datetime="2026-10-09T18:30:47-07:00">2026-10-09</time>
           </div>
           <p>Pi Coding Agent 1.1.0 powers new MCP services, Auto routing, image generation, decision models, and persistent tool execution history.</p>
@@ -44,7 +74,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             <li>{historyBackup}</li>
             <li>The Windows installer remains an Unsigned Beta, and Linux AppImage updates remain manual.</li>
           </ul>
-          <a class="btn btn-secondary" href={RELEASE_URL} target="_blank" rel="noopener noreferrer">Full release notes on GitHub<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+          <a class="btn btn-secondary" href="https://github.com/DLYZZT/pi-desktop/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">Full release notes on GitHub<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
         </article>
 
         <article class="cl-card">

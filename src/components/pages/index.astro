@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductScreenshot from "../ProductScreenshot.astro";
+import { releaseHighlights, releaseSummary } from "../../data/release-0.4.1";
 import { whatsNew } from "../../data/whats-new";
 import { RELEASE_VERSION } from "../../data/release";
 import AppPreview from "../../components/AppPreview.astro";
@@ -32,7 +33,7 @@ const features = [
   {
     icon: "ph:sliders-horizontal",
     title: "Models and extensions in one place",
-    description: "Pi Coding Agent 1.1.0 is included, with API key and subscription sign-in, model configuration, Auto routing, and advanced runtime controls.",
+    description: "Pi Coding Agent 1.2.0 is included, with API key and subscription sign-in, model configuration, Auto routing, and advanced runtime controls.",
   },
   {
     icon: "ph:wrench",
@@ -105,8 +106,28 @@ const checks = [
     <section class="section release-section" id="whats-new" aria-labelledby="whats-new-title">
       <div class="container">
         <div class="section-head-center">
-          <p class="eyebrow">New in v0.4.0</p>
-          <h2 class="section-title" id="whats-new-title">More capable. More in your control.</h2>
+          <p class="eyebrow">New in v0.4.1</p>
+          <h2 class="section-title" id="whats-new-title">A smoother everyday workflow.</h2>
+          <p class="section-desc">{releaseSummary}</p>
+        </div>
+        <div class="release-grid">
+          {releaseHighlights.map((feature) => (
+            <article class="release-card">
+              <div class="release-card-heading"><div class="feature-icon"><Icon name={feature.icon} aria-hidden="true" /></div><h3>{feature.title}</h3></div>
+              <p>{feature.description}</p>
+              <a class="release-guide-link" href={localizedPath("en", `docs/#${feature.id}`)}>Learn how to use it<Icon name="ph:arrow-right" aria-hidden="true" /></a>
+            </article>
+          ))}
+        </div>
+        <div class="release-more"><a href={localizedPath("en", "changelog/#v0-4-1")}>View changelog<Icon name="ph:arrow-right" aria-hidden="true" /></a></div>
+      </div>
+    </section>
+
+    <section class="section release-section" aria-labelledby="capabilities-title">
+      <div class="container">
+        <div class="section-head-center">
+          <p class="eyebrow">Core capabilities</p>
+          <h2 class="section-title" id="capabilities-title">More capable. More in your control.</h2>
           <p class="section-desc">Connect your tools, route each task to the right model, and follow the work from request to result.</p>
         </div>
         <div class="release-grid">
@@ -119,7 +140,6 @@ const checks = [
             </article>
           ))}
         </div>
-        <div class="release-more"><a href={localizedPath("en", "changelog/#v0-4-0")}>View changelog<Icon name="ph:arrow-right" aria-hidden="true" /></a></div>
       </div>
     </section>
 
@@ -203,7 +223,7 @@ const checks = [
       <div class="container">
         <div class="cta-panel">
           <h2>Ready to keep Pi Agent on your desktop?</h2>
-          <p>Pi Coding Agent 1.1.0 is included. Install the app, configure a model provider, and start working.</p>
+          <p>Pi Coding Agent 1.2.0 is included. Install the app, configure a model provider, and start working.</p>
           <a class="btn btn-primary" href={localizedPath("en", "download/")}>
             <Icon name="ph:download-simple" aria-hidden="true" />
             Download free

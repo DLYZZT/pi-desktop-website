@@ -1,6 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { localizedPath } from "../../i18n";
+import { shellGuide } from "../../data/release-0.4.1";
 import { RELEASE_VERSION, releaseDownloads } from "../../data/release";
 
 const downloads = releaseDownloads();
@@ -28,7 +30,7 @@ const infoCards = [
     <section class="page-head">
       <div class="container">
         <h1>Download Pi Agent Desktop</h1>
-        <p>Pi Coding Agent 1.1.0 and Herdr v0.8.2 are included. You do not need to install Pi CLI, Node.js, or npm separately—just configure a model provider.</p>
+        <p>Pi Coding Agent 1.2.0 and Herdr v0.8.2 are included. You do not need to install Pi CLI, Node.js, or npm separately—just configure a model provider.</p>
       </div>
     </section>
 
@@ -54,6 +56,11 @@ const infoCards = [
               <div class="dl-ver"><span data-version>v{RELEASE_VERSION}</span> · {card.meta}</div>
             </article>
           ))}
+        </div>
+
+        <div class="note-box">
+          <p>{shellGuide[0]}</p>
+          <a href={localizedPath("en", "docs/#agent-shell")}>Learn how to use it</a>
         </div>
 
         <div class="info-grid">

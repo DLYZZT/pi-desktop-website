@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import FaqItem from "../../components/FaqItem.astro";
 import ProductScreenshot from "../ProductScreenshot.astro";
+import { releaseHighlights, shellGuide, modelRecoveryGuide, openRouterNote } from "../../data/release-0.4.1";
 import { whatsNew, advancedSettings, historyBackup } from "../../data/whats-new";
 import SettingsPreview from "../../components/SettingsPreview.astro";
 import { localizedPath } from "../../i18n";
@@ -21,7 +22,9 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
         <a href="#browser">Built-in browser</a>
         <a href="#herdr">Herdr Agent fleets</a>
         <a href="#processes">Managed processes</a>
+        <a href="#agent-shell">{releaseHighlights[0].title}</a>
         <a href="#models">Configure models</a>
+        <a href="#model-recovery">{releaseHighlights[1].title}</a>
         {whatsNew.map((feature) => <a href={`#${feature.id}`}>{feature.title}</a>)}
         <a href="#advanced-models">Advanced model settings</a>
         <a href="#skills">Skills settings</a>
@@ -45,7 +48,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
 
         <section id="install">
           <h2>Download and install</h2>
-          <p>Open the <a href={localizedPath("en", "download/")}>download page</a>. The site highlights the package that matches your system. The v0.4.0 desktop packages include Pi Coding Agent 1.1.0 and Herdr v0.8.2. Normal use does not require a separate Pi CLI installation.</p>
+          <p>Open the <a href={localizedPath("en", "download/")}>download page</a>. The site highlights the package that matches your system. The v0.4.1 desktop packages include Pi Coding Agent 1.2.0 and Herdr v0.8.2. Normal use does not require a separate Pi CLI installation.</p>
 
           <div id="requirements" class="guide-grid guide-grid-three">
             <article class="guide-card"><h3>macOS</h3><p>Choose arm64 for Apple Silicon (M-series) or x64 for an Intel Mac. Open the DMG and drag the app to Applications.</p></article>
@@ -212,7 +215,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
         <section id="processes">
           <h2>Run managed background processes</h2>
           <p class="guide-path"><b>Enable</b><span>Settings</span><i>→</i><span>General</span><i>→</i><span>Managed processes</span></p>
-          <p>Managed background processes let the Agent keep development servers, watchers, mock APIs, and other project tasks running under the app's lifecycle control without shell <code>&amp;</code>, <code>nohup</code>, or an external terminal. Short commands continue to use Bash.</p>
+          <p>Managed background processes let the Agent keep development servers, watchers, mock APIs, and other project tasks running under the app's lifecycle control without shell <code>&amp;</code>, <code>nohup</code>, or an external terminal. Short commands use the session’s selected shell: Bash or, on Windows, PowerShell.</p>
 
           <h3>Start and inspect a process</h3>
           <ol>
@@ -231,13 +234,21 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
           </ul>
 
           <div class="note-box"><b>Platform support:</b> Managed processes support macOS, Linux, and Windows 11 x64. Other desktop features remain available on Windows 10, but managed processes do not. Windows ARM64, Windows Server, and 32-bit Windows are not supported.</div>
-          <div class="note-box"><b>Not a security sandbox:</b> Managed processes provide lifecycle control. Child processes have the same local file, network, and environment access as Agent Bash. Project services should bind to <code>127.0.0.1</code> by default; common LAN binds require confirmation.</div>
+          <div class="note-box"><b>Not a security sandbox:</b> Managed processes provide lifecycle control. Child processes have the same local file, network, and environment access as the Agent shell. Project services should bind to <code>127.0.0.1</code> by default; common LAN binds require confirmation.</div>
+        </section>
+
+        <section id="agent-shell">
+          <h2>{releaseHighlights[0].title}</h2>
+          <p>{releaseHighlights[0].description}</p>
+          <ol>{shellGuide.slice(0, 2).map((item) => <li>{item}</li>)}</ol>
+          <div class="note-box">{shellGuide[2]}</div>
+          <p>{shellGuide[3]}</p>
         </section>
 
         <section id="models">
           <h2>Configure models</h2>
           <p class="guide-path"><b>Open</b><span>Settings</span><i>→</i><span>Models</span></p>
-          <p>Pi Agent Desktop v0.4.0 includes Pi Coding Agent 1.1.0 but does not include model credits. Connect an existing model provider account or enter an API key from your provider. Model settings support English, Simplified Chinese, and Traditional Chinese.</p>
+          <p>Pi Agent Desktop v0.4.1 includes Pi Coding Agent 1.2.0 but does not include model credits. Connect an existing model provider account or enter an API key from your provider. Model settings support English, Simplified Chinese, and Traditional Chinese.</p>
 
           <h3>Use an API key</h3>
           <ol><li>Open Settings → Models and select Add provider.</li><li>Choose your model provider.</li><li>For a proxy or compatible endpoint, enter a Base URL; leave it blank to use the provider default.</li><li>Paste the API key and save. The app synchronizes the Agent Host model state.</li><li>Select a model. If a Test action is available, use it to verify the connection.</li><li>Close Settings and choose the model below the conversation composer.</li></ol>
@@ -260,10 +271,18 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
           <div class="note-box"><b>Connection failed?</b> Check that the API key is complete, your account has credits, and your network can reach the provider. Then use the model card's Test action to see the provider error. If credentials were saved but model synchronization failed, the app shows a clear warning while keeping the credentials.</div>
         </section>
 
+        <section id="model-recovery">
+          <h2>{releaseHighlights[1].title}</h2>
+          <div class="note-box">{modelRecoveryGuide[0]}</div>
+          <ol>{modelRecoveryGuide.slice(1).map((item) => <li>{item}</li>)}</ol>
+          <p>{openRouterNote}</p>
+        </section>
+
         {whatsNew.map((feature) => (
           <section id={feature.id}>
             <h2>{feature.title}</h2>
             <p>{feature.description}</p>
+            {feature.id === "mcp" && <div class="note-box">{releaseHighlights[2].description}</div>}
             {"screenshot" in feature && <ProductScreenshot name={feature.screenshot} alt={feature.title} />}
             <ol>{feature.steps.map((step) => <li>{step}</li>)}</ol>
           </section>
@@ -298,6 +317,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
           <p class="guide-path"><b>Open</b><span>Settings</span><i>→</i><span>Messaging channels</span></p>
           <p>Choose a channel. The official QR creation flow is recommended for Feishu / Lark, while existing custom apps remain supported:</p>
           <SettingsPreview section="channels" />
+          <p>{releaseHighlights[3].description}</p>
 
           <div class="table-scroll" tabindex="0" role="region" aria-label="Messaging channel connection methods">
             <table><thead><tr><th>Channel</th><th>Configuration</th></tr></thead><tbody>
@@ -325,6 +345,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
           <ProductScreenshot name="app-dev-tools" alt="Developer tools settings" />
           <ol><li>Select Rescan to see each tool's status, source, and version.</li><li>Leave installed tools on Auto. If detection is wrong, use Choose to select a path.</li><li>When a managed version is available for a missing tool, select Install. Use Repair if managed files are damaged.</li></ol>
           <p>On Windows, Git Bash is recognized from its installation layout together with the colocated Git version, so custom Git for Windows directories and versioned PortableGit folders work correctly.</p>
+          <p>{shellGuide[1]}</p>
           <h3>Manage the Herdr runtime</h3>
           <p>macOS, Linux, and Windows x64 packages include integrity-verified Herdr v0.8.2. Developer Tools shows the bundled and installed versions plus private disk usage, and lets you install, update, repair, or remove the private runtime from the bundled copy without downloading Herdr separately.</p>
           <p>Herdr versions arrive with Pi Desktop updates. Removing the private runtime does not delete Herdr Sessions or the recovery copy bundled inside the app.</p>
@@ -360,6 +381,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
           </FaqItem>
           <FaqItem summary="Why can’t I send a message after configuring a model?">
             <p>Confirm a model is selected below the composer, then check the API key, account credits, and network connection. Use Test on the provider card to see the exact error.</p>
+            <p><a href="#model-recovery">{releaseHighlights[1].title}</a></p>
           </FaqItem>
           <FaqItem summary="Why do I only see recent messages when opening a long session?">
             <p>To shorten initial loading, the app starts with the most recent 20 conversation turns. Scroll upward or select Load earlier messages to continue. Pagination and deferred content never delete or truncate locally stored history.</p>
