@@ -1,8 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { localizedPath } from "../../i18n";
-import { shellGuide } from "../../data/release-0.4.1";
 import { RELEASE_VERSION, releaseDownloads } from "../../data/release";
 
 const downloads = releaseDownloads();
@@ -56,11 +54,6 @@ const infoCards = [
               <div class="dl-ver"><span data-version>v{RELEASE_VERSION}</span> · {card.meta}</div>
             </article>
           ))}
-        </div>
-
-        <div class="note-box">
-          <p>{shellGuide[0]}</p>
-          <a href={localizedPath("en", "docs/#agent-shell")}>Learn how to use it</a>
         </div>
 
         <div class="info-grid">

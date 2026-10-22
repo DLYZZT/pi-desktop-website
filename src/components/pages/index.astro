@@ -2,7 +2,7 @@
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductScreenshot from "../ProductScreenshot.astro";
-import { releaseHighlights, releaseSummary } from "../../data/release-0.4.1";
+import { releaseHighlights, releaseSummary } from "../../data/release-0.4.2";
 import { whatsNew } from "../../data/whats-new";
 import { RELEASE_VERSION } from "../../data/release";
 import AppPreview from "../../components/AppPreview.astro";
@@ -106,8 +106,8 @@ const checks = [
     <section class="section release-section" id="whats-new" aria-labelledby="whats-new-title">
       <div class="container">
         <div class="section-head-center">
-          <p class="eyebrow">New in v0.4.1</p>
-          <h2 class="section-title" id="whats-new-title">A smoother everyday workflow.</h2>
+          <p class="eyebrow">New in v0.4.2</p>
+          <h2 class="section-title" id="whats-new-title">Your models, easier to configure.</h2>
           <p class="section-desc">{releaseSummary}</p>
         </div>
         <div class="release-grid">
@@ -119,7 +119,7 @@ const checks = [
             </article>
           ))}
         </div>
-        <div class="release-more"><a href={localizedPath("en", "changelog/#v0-4-1")}>View changelog<Icon name="ph:arrow-right" aria-hidden="true" /></a></div>
+        <div class="release-more"><a href={localizedPath("en", "changelog/#v0-4-2")}>View changelog<Icon name="ph:arrow-right" aria-hidden="true" /></a></div>
       </div>
     </section>
 

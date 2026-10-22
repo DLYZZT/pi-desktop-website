@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import FaqItem from "../../components/FaqItem.astro";
 import ProductScreenshot from "../ProductScreenshot.astro";
 import { releaseHighlights, shellGuide, modelRecoveryGuide, openRouterNote } from "../../data/release-0.4.1";
+import { releaseHighlights as modelUpdates } from "../../data/release-0.4.2";
 import { whatsNew, advancedSettings, historyBackup } from "../../data/whats-new";
 import SettingsPreview from "../../components/SettingsPreview.astro";
 import { localizedPath } from "../../i18n";
@@ -12,7 +13,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
 
 <BaseLayout
   title="User Guide — Pi Agent Desktop"
-  description="Learn to configure Auto routing, MCP services, image generation, tool permissions, and advanced models in Pi Agent Desktop, alongside its workspace and integrations."
+  description="Learn to discover custom models, manage chat visibility and reasoning mappings, rename providers, and configure Auto routing and tools in Pi Agent Desktop."
 >
   <main id="main-content" class="container">
     <div class="docs-layout">
@@ -24,6 +25,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
         <a href="#processes">Managed processes</a>
         <a href="#agent-shell">{releaseHighlights[0].title}</a>
         <a href="#models">Configure models</a>
+        {modelUpdates.map((feature) => <a href={`#${feature.id}`}>{feature.title}</a>)}
         <a href="#model-recovery">{releaseHighlights[1].title}</a>
         {whatsNew.map((feature) => <a href={`#${feature.id}`}>{feature.title}</a>)}
         <a href="#advanced-models">Advanced model settings</a>
@@ -48,7 +50,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
 
         <section id="install">
           <h2>Download and install</h2>
-          <p>Open the <a href={localizedPath("en", "download/")}>download page</a>. The site highlights the package that matches your system. The v0.4.1 desktop packages include Pi Coding Agent 1.2.0 and Herdr v0.8.2. Normal use does not require a separate Pi CLI installation.</p>
+          <p>Open the <a href={localizedPath("en", "download/")}>download page</a>. The site highlights the package that matches your system. The v0.4.2 desktop packages include Pi Coding Agent 1.2.0 and Herdr v0.8.2. Normal use does not require a separate Pi CLI installation.</p>
 
           <div id="requirements" class="guide-grid guide-grid-three">
             <article class="guide-card"><h3>macOS</h3><p>Choose arm64 for Apple Silicon (M-series) or x64 for an Intel Mac. Open the DMG and drag the app to Applications.</p></article>
@@ -248,7 +250,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
         <section id="models">
           <h2>Configure models</h2>
           <p class="guide-path"><b>Open</b><span>Settings</span><i>→</i><span>Models</span></p>
-          <p>Pi Agent Desktop v0.4.1 includes Pi Coding Agent 1.2.0 but does not include model credits. Connect an existing model provider account or enter an API key from your provider. Model settings support English, Simplified Chinese, and Traditional Chinese.</p>
+          <p>Pi Agent Desktop v0.4.2 includes Pi Coding Agent 1.2.0 but does not include model credits. Connect an existing model provider account or enter an API key from your provider. Model settings support English, Simplified Chinese, and Traditional Chinese.</p>
 
           <h3>Use an API key</h3>
           <ol><li>Open Settings → Models and select Add provider.</li><li>Choose your model provider.</li><li>For a proxy or compatible endpoint, enter a Base URL; leave it blank to use the provider default.</li><li>Paste the API key and save. The app synchronizes the Agent Host model state.</li><li>Select a model. If a Test action is available, use it to verify the connection.</li><li>Close Settings and choose the model below the conversation composer.</li></ol>
@@ -267,9 +269,19 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
 
           <h3>Use a compatible custom service</h3>
           <p>For self-hosted services compatible with the OpenAI, Anthropic, or Google API, add a custom provider and enter its Base URL, API type, API key, and model information. Use this only when a standard provider does not meet your needs.</p>
+          <p><a href="#model-discovery">{modelUpdates[0].title}</a> · <a href="#chat-models">{modelUpdates[1].title}</a> · <a href="#reasoning-mapping">{modelUpdates[2].title}</a> · <a href="#provider-renaming">{modelUpdates[3].title}</a></p>
 
           <div class="note-box"><b>Connection failed?</b> Check that the API key is complete, your account has credits, and your network can reach the provider. Then use the model card's Test action to see the provider error. If credentials were saved but model synchronization failed, the app shows a clear warning while keeping the credentials.</div>
         </section>
+
+        {modelUpdates.map((feature) => (
+          <section id={feature.id}>
+            <h2>{feature.title}</h2>
+            <p>{feature.description}</p>
+            <ol>{feature.steps.map((step) => <li>{step}</li>)}</ol>
+            <div class="note-box">{feature.note}</div>
+          </section>
+        ))}
 
         <section id="model-recovery">
           <h2>{releaseHighlights[1].title}</h2>
