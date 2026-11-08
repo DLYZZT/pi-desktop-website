@@ -2,7 +2,9 @@
 import { Icon } from "astro-icon/components";
 import { whatsNew, advancedSettings, releaseImprovements, historyBackup } from "../../data/whats-new";
 import { releaseHighlights, releaseSummary, releaseFixes, shellGuide, modelRecoveryGuide, openRouterNote } from "../../data/release-0.4.1";
-import { releaseHighlights as currentHighlights, releaseSummary as currentSummary, releaseFixes as currentFixes } from "../../data/release-0.4.2";
+import { releaseHighlights as modelHighlights, releaseSummary as modelSummary, releaseFixes as modelFixes } from "../../data/release-0.4.2";
+import { releaseSummary as previousSummary, releaseFixes as previousFixes, credentialGuide, kimiCompatibilityNote, compactionNote, toolSelectionNote } from "../../data/release-0.4.3";
+import { releaseSummary as currentSummary, releaseFixes as currentFixes, mcpAuthGuide, toolParameterNote } from "../../data/release-0.5.0";
 import { RELEASE_VERSION, RELEASE_URL } from "../../data/release";
 import { localizedPath } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -19,14 +21,55 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
     <div class="container">
       <div class="cl-list">
-        <article class="cl-card" id="v0-4-2">
+        <article class="cl-card" id="v0-5-0">
           <div class="cl-head">
             <span class="cl-tag" translate="no">v{RELEASE_VERSION}</span>
             <span class="cl-latest">Latest</span>
-            <time class="cl-date" datetime="2026-10-22T05:41:30-07:00">2026-10-22</time>
+            <time class="cl-date" datetime="2026-11-08T04:36:04-08:00">2026-11-08</time>
           </div>
           <p>{currentSummary}</p>
-          {currentHighlights.map((feature) => (
+          <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />Reliability improvements</h2>
+          <ul>{currentFixes.map((item) => <li>{item}</li>)}</ul>
+          <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />Notes</h2>
+          <ul>
+            {mcpAuthGuide.map((item) => <li>{item}</li>)}
+            <li>{toolParameterNote}</li>
+            <li>{toolSelectionNote}</li>
+            <li>Pi Coding Agent 1.5.0 is included. Install the app, configure a model provider, and start working.</li>
+            <li>The Windows installer remains an Unsigned Beta, and Linux AppImage updates remain manual.</li>
+          </ul>
+          <a class="btn btn-secondary" href={RELEASE_URL} target="_blank" rel="noopener noreferrer">Full release notes on GitHub<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+        </article>
+
+        <article class="cl-card" id="v0-4-3">
+          <div class="cl-head">
+            <span class="cl-tag" translate="no">v0.4.3</span>
+            <time class="cl-date" datetime="2026-10-23T09:31:19-07:00">2026-10-23</time>
+          </div>
+          <p>{previousSummary}</p>
+          <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />Reliability improvements</h2>
+          <ul>
+            {previousFixes.map((item) => <li>{item}</li>)}
+            <li>{credentialGuide}</li>
+            <li>{kimiCompatibilityNote}</li>
+          </ul>
+          <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />Notes</h2>
+          <ul>
+            <li>{compactionNote}</li>
+            <li>{toolSelectionNote}</li>
+            <li>Pi Coding Agent 1.4.0 is included. Install the app, configure a model provider, and start working.</li>
+            <li>The Windows installer remains an Unsigned Beta, and Linux AppImage updates remain manual.</li>
+          </ul>
+          <a class="btn btn-secondary" href="https://github.com/DLYZZT/pi-desktop/releases/tag/v0.4.3" target="_blank" rel="noopener noreferrer">Full release notes on GitHub<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+        </article>
+
+        <article class="cl-card" id="v0-4-2">
+          <div class="cl-head">
+            <span class="cl-tag" translate="no">v0.4.2</span>
+            <time class="cl-date" datetime="2026-10-22T05:41:30-07:00">2026-10-22</time>
+          </div>
+          <p>{modelSummary}</p>
+          {modelHighlights.map((feature) => (
             <>
               <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />{feature.title}</h2>
               <p>{feature.description}</p>
@@ -34,17 +77,17 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             </>
           ))}
           <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />Reliability improvements</h2>
-          <ul>{currentFixes.map((item) => <li>{item}</li>)}</ul>
+          <ul>{modelFixes.map((item) => <li>{item}</li>)}</ul>
           <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />Notes</h2>
           <ul>
-            <li>{currentHighlights[0].steps[1]}</li>
-            <li>{currentHighlights[0].note}</li>
-            <li>{currentHighlights[1].note}</li>
-            <li>{currentHighlights[2].steps[1]}</li>
+            <li>{modelHighlights[0].steps[1]}</li>
+            <li>{modelHighlights[0].note}</li>
+            <li>{modelHighlights[1].note}</li>
+            <li>{modelHighlights[2].steps[1]}</li>
             <li>Pi Coding Agent 1.2.0 is included. Install the app, configure a model provider, and start working.</li>
             <li>The Windows installer remains an Unsigned Beta, and Linux AppImage updates remain manual.</li>
           </ul>
-          <a class="btn btn-secondary" href={RELEASE_URL} target="_blank" rel="noopener noreferrer">Full release notes on GitHub<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+          <a class="btn btn-secondary" href="https://github.com/DLYZZT/pi-desktop/releases/tag/v0.4.2" target="_blank" rel="noopener noreferrer">Full release notes on GitHub<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
         </article>
 
         <article class="cl-card" id="v0-4-1">
