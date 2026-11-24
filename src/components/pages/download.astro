@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { RELEASE_VERSION, releaseDownloads } from "../../data/release";
+import { BUNDLED_PI_VERSION, RELEASE_VERSION, releaseDownloads } from "../../data/release";
 
 const downloads = releaseDownloads();
 const releasesUrl = "https://github.com/DLYZZT/pi-desktop/releases";
@@ -28,7 +28,7 @@ const infoCards = [
     <section class="page-head">
       <div class="container">
         <h1>Download Pi Agent Desktop</h1>
-        <p>Pi Coding Agent 1.5.0 and Herdr v0.8.2 are included. You do not need to install Pi CLI, Node.js, or npm separately—just configure a model provider.</p>
+        <p>{`Pi Coding Agent ${BUNDLED_PI_VERSION} and Herdr v0.8.2 are included. You do not need to install Pi CLI, Node.js, or npm separately—just configure a model provider.`}</p>
       </div>
     </section>
 

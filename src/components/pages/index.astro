@@ -1,29 +1,42 @@
 ---
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import ProductScreenshot from "../ProductScreenshot.astro";
-import { releaseHighlights, releaseSummary } from "../../data/release-0.4.2";
+import { releaseHighlights as modelGuides } from "../../data/release-0.4.2";
 import { whatsNew } from "../../data/whats-new";
-import { RELEASE_VERSION } from "../../data/release";
+import { BUNDLED_PI_VERSION, RELEASE_ANCHOR, RELEASE_VERSION } from "../../data/release";
 import AppPreview from "../../components/AppPreview.astro";
 import { localizedPath } from "../../i18n";
 import { withBase } from "../../utils/paths";
 
-const features = [
+interface Feature {
+  icon: string;
+  title: string;
+  description: string;
+  guides?: readonly { id: string; title: string }[];
+}
+
+const [autoRouting, mcpServices, imageDecisions, toolHistory] = whatsNew;
+
+const features: Feature[] = [
+  {
+    icon: "ph:sliders-horizontal",
+    title: "Models and providers",
+    description: "Sign in with an API key or subscription. Discover custom models, choose which appear in chat, map reasoning levels, and carry settings and sessions across provider renames.",
+    guides: modelGuides,
+  },
+  { ...autoRouting, guides: [{ id: autoRouting.id, title: "Learn how to use it" }] },
+  { ...mcpServices, guides: [{ id: mcpServices.id, title: "Learn how to use it" }] },
   {
     icon: "ph:chats-circle",
-    title: "A complete conversation experience",
-    description: "Adjust chat text, conversation width, and model-reply width; attach any file and queue Steer or Follow-up messages while pagination and deferred content keep long conversations responsive.",
+    title: "Conversations and tool history",
+    description: "Adjust chat text and reply width, attach files, and queue Steer or Follow-up messages. Browse long conversations and inspect direct and nested tool calls in an execution tree that stays available when you reopen or compact a session.",
+    guides: [toolHistory],
   },
+  { ...imageDecisions, guides: [{ id: imageDecisions.id, title: "Learn how to use it" }] },
   {
     icon: "ph:browser",
     title: "A browser shared with the Agent",
     description: "Open real Chromium pages on the right with multiple tabs, profiles, and login state. After separate authorization, the Agent can read and operate the same page.",
-  },
-  {
-    icon: "ph:share-network",
-    title: "Conversational Herdr Agent fleets",
-    description: "Manage a local Agent fleet from the main conversation on macOS, Linux, and Windows x64, then observe, troubleshoot, or explicitly take keyboard control in the ANSI terminal.",
   },
   {
     icon: "ph:folder-simple",
@@ -31,9 +44,14 @@ const features = [
     description: "Manage Git branches and worktrees, recognize local Markdown paths, and use rich file actions while syntax highlighting, Mermaid, and KaTeX remain stable inside complex lists.",
   },
   {
-    icon: "ph:sliders-horizontal",
-    title: "Models and extensions in one place",
-    description: "Pi Coding Agent 1.5.0 is included, with API key and subscription sign-in, model configuration, Auto routing, and advanced runtime controls.",
+    icon: "ph:share-network",
+    title: "Conversational Herdr Agent fleets",
+    description: "Manage a local Agent fleet from the main conversation on macOS, Linux, and Windows x64, then observe, troubleshoot, or explicitly take keyboard control in the ANSI terminal.",
+  },
+  {
+    icon: "ph:terminal-window",
+    title: "Observable managed processes",
+    description: "Let the Agent keep dev servers, watchers, and mock APIs running. Inspect state, readiness, and redacted logs, then stop, restart, or export logs from the right panel.",
   },
   {
     icon: "ph:wrench",
@@ -44,11 +62,6 @@ const features = [
     icon: "ph:paper-plane-tilt",
     title: "Messaging channels",
     description: "Connect WeChat, Telegram, and Feishu / Lark. Create a new Feishu / Lark bot through the official QR flow or connect an existing custom app.",
-  },
-  {
-    icon: "ph:terminal-window",
-    title: "Observable managed processes",
-    description: "Let the Agent keep dev servers, watchers, and mock APIs running. Inspect state, readiness, and redacted logs, then stop, restart, or export logs from the right panel.",
   },
   {
     icon: "ph:shield-check",
@@ -76,7 +89,7 @@ const checks = [
   <main id="main-content">
     <section class="hero">
       <div class="container">
-        <a class="release-announcement" href={localizedPath("en", "changelog/#v0-5-0")}><span translate="no">v{RELEASE_VERSION}</span><span>Discover what’s new</span><Icon name="ph:arrow-right" aria-hidden="true" /></a>
+        <a class="release-announcement" href={localizedPath("en", `changelog/#${RELEASE_ANCHOR}`)}><span translate="no">v{RELEASE_VERSION}</span><span>Discover what’s new</span><Icon name="ph:arrow-right" aria-hidden="true" /></a>
         <img class="hero-icon" src={withBase("icon.png")} alt="Pi Agent Desktop icon" width="104" height="104" />
         <h1>Pi Coding Agent<br />Desktop Workspace</h1>
         <p class="hero-sub">Code, connect tools, and create images in one local-first workspace. Let Auto choose the model, and keep every tool call in view.</p>
@@ -103,51 +116,11 @@ const checks = [
       </div>
     </section>
 
-    <section class="section release-section" id="whats-new" aria-labelledby="whats-new-title">
-      <div class="container">
-        <div class="section-head-center">
-          <p class="eyebrow">New in v0.4.2</p>
-          <h2 class="section-title" id="whats-new-title">Your models, easier to configure.</h2>
-          <p class="section-desc">{releaseSummary}</p>
-        </div>
-        <div class="release-grid">
-          {releaseHighlights.map((feature) => (
-            <article class="release-card">
-              <div class="release-card-heading"><div class="feature-icon"><Icon name={feature.icon} aria-hidden="true" /></div><h3>{feature.title}</h3></div>
-              <p>{feature.description}</p>
-              <a class="release-guide-link" href={localizedPath("en", `docs/#${feature.id}`)}>Learn how to use it<Icon name="ph:arrow-right" aria-hidden="true" /></a>
-            </article>
-          ))}
-        </div>
-        <div class="release-more"><a href={localizedPath("en", "changelog/#v0-4-2")}>View changelog<Icon name="ph:arrow-right" aria-hidden="true" /></a></div>
-      </div>
-    </section>
-
-    <section class="section release-section" aria-labelledby="capabilities-title">
-      <div class="container">
-        <div class="section-head-center">
-          <p class="eyebrow">Core capabilities</p>
-          <h2 class="section-title" id="capabilities-title">More capable. More in your control.</h2>
-          <p class="section-desc">Connect your tools, route each task to the right model, and follow the work from request to result.</p>
-        </div>
-        <div class="release-grid">
-          {whatsNew.map((feature) => (
-            <article class="release-card">
-              <div class="release-card-heading"><div class="feature-icon"><Icon name={feature.icon} aria-hidden="true" /></div><h3>{feature.title}</h3></div>
-              <p>{feature.description}</p>
-              {"screenshot" in feature && <ProductScreenshot name={feature.screenshot} alt={feature.title} />}
-              <a class="release-guide-link" href={localizedPath("en", `docs/#${feature.id}`)}>Learn how to use it<Icon name="ph:arrow-right" aria-hidden="true" /></a>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
+    <section class="section feature-section" id="whats-new" aria-labelledby="features-title">
       <div class="container">
         <div class="section-head-center">
           <p class="eyebrow">Features</p>
-          <h2 class="section-title">A complete Agent workspace</h2>
+          <h2 class="section-title" id="features-title">A complete Agent workspace</h2>
           <p class="section-desc">From sessions, file previews, and a shared browser to Herdr Agent fleets, managed processes, models, extensions, and messaging, everyday work stays in one window.</p>
         </div>
         <div class="feature-grid">
@@ -156,6 +129,13 @@ const checks = [
               <div class="feature-icon"><Icon name={feature.icon} aria-hidden="true" /></div>
               <h3>{feature.title}</h3>
               <p>{feature.description}</p>
+              {feature.guides && (
+                <ul class="feature-guides">
+                  {feature.guides.map((guide) => (
+                    <li><a href={localizedPath("en", `docs/#${guide.id}`)}>{guide.title}<Icon name="ph:arrow-right" aria-hidden="true" /></a></li>
+                  ))}
+                </ul>
+              )}
             </article>
           ))}
         </div>
@@ -223,7 +203,7 @@ const checks = [
       <div class="container">
         <div class="cta-panel">
           <h2>Ready to keep Pi Agent on your desktop?</h2>
-          <p>Pi Coding Agent 1.5.0 is included. Install the app, configure a model provider, and start working.</p>
+          <p>{`Pi Coding Agent ${BUNDLED_PI_VERSION} is included. Install the app, configure a model provider, and start working.`}</p>
           <a class="btn btn-primary" href={localizedPath("en", "download/")}>
             <Icon name="ph:download-simple" aria-hidden="true" />
             Download free

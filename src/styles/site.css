@@ -508,24 +508,8 @@ html.dark .hero::after {
   background: var(--accent-soft);
   font-family: var(--font-mono);
 }
-.release-announcement svg, .release-guide-link svg, .release-more svg { width: 16px; height: 16px; }
-.release-section, .cl-card[id] { scroll-margin-top: var(--anchor-offset); }
-.release-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.release-card { display: flex; flex-direction: column; min-width: 0; padding: 26px; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-panel); }
-.release-card-heading { display: flex; align-items: center; gap: 12px; }
-.release-card-heading .feature-icon { flex-shrink: 0; margin: 0; }
-.release-card h3 { margin: 0; font-size: 19px; line-height: 1.35; letter-spacing: -0.02em; }
-.release-card > p { margin: 16px 0 20px; color: var(--text-muted); font-size: 14px; line-height: 1.75; }
-.release-card .product-screenshot { margin: auto 0 22px; }
-.release-card .product-screenshot figcaption { display: none; }
-.release-guide-link { display: flex; align-items: center; gap: 8px; margin-top: auto; font-size: 13px; font-weight: 600; }
-.release-more { margin-top: 28px; text-align: center; }
-.release-more a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
-@media (max-width: 640px) {
-  .release-grid { grid-template-columns: 1fr; gap: 14px; }
-  .release-card { padding: 20px; }
-  .release-card h3 { font-size: 18px; }
-}
+.release-announcement svg { width: 16px; height: 16px; }
+.cl-card[id] { scroll-margin-top: var(--anchor-offset); }
 
 /* ---------- 高清应用界面预览 ---------- */
 
@@ -1331,19 +1315,25 @@ html.dark .app-preview {
 
 /* ---------- 功能卡片 ---------- */
 
+.feature-section {
+  scroll-margin-top: var(--anchor-offset);
+}
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 @media (max-width: 1080px) {
-  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 620px) {
   .feature-grid { grid-template-columns: 1fr; }
 }
 
 .feature-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--bg-panel);
@@ -1381,6 +1371,25 @@ html.dark .app-preview {
   font-size: 14px;
   color: var(--text-muted);
   line-height: 1.7;
+}
+.feature-guides {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: auto 0 0;
+  padding: 14px 0 0;
+}
+.feature-guides a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.feature-guides svg {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
 }
 
 /* ---------- 渠道条 ---------- */
