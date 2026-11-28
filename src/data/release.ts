@@ -1,5 +1,5 @@
-export const RELEASE_VERSION = "0.5.2";
-export const BUNDLED_PI_VERSION = "1.5.2";
+export const RELEASE_VERSION = "0.6.0";
+export const BUNDLED_PI_VERSION = "1.6.1";
 export const RELEASE_ANCHOR = `v${RELEASE_VERSION.replaceAll(".", "-")}`;
 export const RELEASE_URL = `https://github.com/DLYZZT/pi-desktop/releases/tag/v${RELEASE_VERSION}`;
 

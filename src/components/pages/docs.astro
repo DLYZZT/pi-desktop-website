@@ -7,6 +7,7 @@ import { releaseHighlights as modelUpdates } from "../../data/release-0.4.2";
 import { credentialGuide, kimiCompatibilityNote, compactionNote, toolSelectionNote } from "../../data/release-0.4.3";
 import { mcpAuthGuide, toolParameterNote } from "../../data/release-0.5.0";
 import { promptCacheNote } from "../../data/release-0.5.2";
+import { sessionSearchGuide, pendingRequestGuide, autoRetryGuide, imageInputGuide, cliHistoryGuide, chatNoticesGuide, providerDefaultsNote, sharedSettingsNote } from "../../data/release-0.6.0";
 import { BUNDLED_PI_VERSION, RELEASE_VERSION } from "../../data/release";
 import { whatsNew, advancedSettings, historyBackup } from "../../data/whats-new";
 import SettingsPreview from "../../components/SettingsPreview.astro";
@@ -24,6 +25,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
       <aside class="docs-side" aria-label="User guide contents">
         <a href="#install">Download and install</a>
         <a href="#workspace">Main workspace</a>
+        <a href="#session-search">Find a session</a>
         <a href="#session-recovery">Recover a session</a>
         <a href="#browser">Built-in browser</a>
         <a href="#herdr">Herdr Agent fleets</a>
@@ -152,6 +154,12 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
           <div class="note-box"><b>Content presentation:</b> Mermaid fences show the rendered diagram by default after streaming, with Source view and failure fallback preserved. Multiline notifications and long unspaced text wrap fully. Display math inside lists preserves indentation, so later headings, tables, and bold text are not misparsed as formulas.</div>
         </section>
 
+        <section id="session-search">
+          <h2>Find a session</h2>
+          <p>{sessionSearchGuide}</p>
+          <p>{pendingRequestGuide}</p>
+        </section>
+
         <section id="session-recovery">
           <h2>Recover a session</h2>
           <p>If a session’s original project folder has moved or been deleted, open the session and use “Choose a new folder to continue” to pick an existing working directory.</p>
@@ -263,6 +271,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
           <h2>Configure models</h2>
           <p class="guide-path"><b>Open</b><span>Settings</span><i>→</i><span>Models</span></p>
           <p>{`Pi Agent Desktop v${RELEASE_VERSION} includes Pi Coding Agent ${BUNDLED_PI_VERSION} but does not include model credits. Connect an existing model provider account or enter an API key from your provider. Model settings support English, Simplified Chinese, and Traditional Chinese.`}</p>
+          <p>{providerDefaultsNote}</p>
 
           <h3>Use an API key</h3>
           <ol><li>Open Settings → Models and select Add provider.</li><li>Choose your model provider.</li><li>For a proxy or compatible endpoint, enter a Base URL; leave it blank to use the provider default.</li><li>Paste the API key and save. The app synchronizes the Agent Host model state.</li><li>Select a model. If a Test action is available, use it to verify the connection.</li><li>Close Settings and choose the model below the conversation composer.</li></ol>
@@ -273,6 +282,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
           <h3>Control which models appear</h3>
           <ol><li>Open Settings → Models and choose a connected subscription or API-key provider.</li><li>Review the enabled count. When a provider has many models, search by model name or ID.</li><li>Toggle models individually, or use Enable all and Disable all for the provider.</li><li>Wait for the selection to save, then return to the conversation model selector.</li></ol>
           <p>The selection persists to Pi settings and remains compatible with existing thinking-level configuration, but it does not change the model currently used by an existing session. The app prevents a configuration with no valid models from being saved.</p>
+          <p>{imageInputGuide}</p>
 
           <h3>Refresh the model directory</h3>
           <ol><li>Open the model selector below the conversation composer.</li><li>Select Refresh model directory to fetch the latest models from configured providers.</li><li>Wait for the refresh to finish. Offline, timeout, and partial-provider failures appear as a status or warning.</li></ol>
@@ -311,8 +321,14 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
             {feature.id === "mcp" && <div class="note-box">{releaseHighlights[2].description}</div>}
             {"screenshot" in feature && <ProductScreenshot name={feature.screenshot} alt={feature.title} />}
             <ol>{feature.steps.map((step) => <li>{step}</li>)}</ol>
+            {feature.id === "auto-routing" && <p>{autoRetryGuide}</p>}
             {feature.id === "mcp" && <ul>{mcpAuthGuide.map((item) => <li>{item}</li>)}</ul>}
-            {feature.id === "tool-history" && <div class="note-box">{toolSelectionNote}</div>}
+            {feature.id === "tool-history" && (
+              <>
+                <p>{cliHistoryGuide}</p>
+                <div class="note-box">{toolSelectionNote}</div>
+              </>
+            )}
           </section>
         ))}
 
@@ -392,6 +408,10 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
 
           <h3>Prompt cache warming</h3>
           <p>{promptCacheNote}</p>
+
+          <h3>Global chat notices</h3>
+          <p>{chatNoticesGuide}</p>
+          <div class="note-box">{sharedSettingsNote}</div>
 
           <h3>Local data</h3>
           <p>{historyBackup}</p>

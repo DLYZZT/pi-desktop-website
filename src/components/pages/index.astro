@@ -24,13 +24,17 @@ const features: Feature[] = [
     description: "Sign in with an API key or subscription. Discover custom models, choose which appear in chat, map reasoning levels, and carry settings and sessions across provider renames.",
     guides: modelGuides,
   },
-  { ...autoRouting, guides: [{ id: autoRouting.id, title: "Learn how to use it" }] },
+  {
+    ...autoRouting,
+    description: "Let Auto choose between a fast model and a capable model by thinking level or task complexity. When a retry switches models, you can see the reason for the retry and both model names.",
+    guides: [{ id: autoRouting.id, title: "Learn how to use it" }],
+  },
   { ...mcpServices, guides: [{ id: mcpServices.id, title: "Learn how to use it" }] },
   {
     icon: "ph:chats-circle",
     title: "Conversations and tool history",
-    description: "Adjust chat text and reply width, attach files, and queue Steer or Follow-up messages. Browse long conversations and inspect direct and nested tool calls in an execution tree that stays available when you reopen or compact a session.",
-    guides: [toolHistory],
+    description: "Find a session by a phrase from a past reply, or return to one waiting for your input. Attach files, queue messages, and inspect earlier tool calls even after reopening or compacting a session.",
+    guides: [{ id: "session-search", title: "Find a session" }, toolHistory],
   },
   { ...imageDecisions, guides: [{ id: imageDecisions.id, title: "Learn how to use it" }] },
   {
