@@ -8,11 +8,10 @@ interface Props {
 
 const { variant = "hero" } = Astro.props;
 const copy = {
-  aria: "High-resolution Pi Agent Desktop preview with sessions on the left, a conversation and Agent Fleet status in the center, and files, processes, a Herdr terminal, or the shared browser on the right",
+  aria: "Pi Agent Desktop with sessions grouped by project on the left, branch navigation in the chat header, and the shared browser open on the right",
   newSession: "New session",
-  sessions: "Sessions",
+  projects: "Projects",
   search: "Search sessions...",
-  today: "Today",
   settings: "Settings",
   channelStatus: "Agent Fleet · 3 agents",
   loadEarlier: "Load earlier messages",
@@ -45,7 +44,6 @@ const copy = {
   compact: "Compact context",
   browserTab: "Browser",
   processesTab: "Processes",
-  herdrTab: "Herdr",
   browserGrant: "Browser interact · session grant",
   browserEyebrow: "PI AGENT DESKTOP",
   browserTitle: "A true desktop workspace",
@@ -79,9 +77,9 @@ const copy = {
       <div class="preview-project-path">~/Desktop/show-pi-desktop</div>
       <div class="preview-git-row"><Icon name="ph:git-branch" />Git repo root only</div>
 
-      <div class="preview-session-heading"><span>{copy.sessions}</span><span>2</span></div>
+      <div class="preview-session-heading"><span>{copy.projects}</span><span>1</span></div>
       <div class="preview-session-search"><Icon name="ph:magnifying-glass" />{copy.search}</div>
-      <div class="preview-day-label">{copy.today}</div>
+      <div class="preview-project-group"><Icon name="ph:caret-down" /><b translate="no">show-pi-desktop</b><span>2</span><Icon name="ph:plus" /></div>
 
       <div class="preview-session preview-session-active">
         <span class="preview-presence"></span>
@@ -106,7 +104,7 @@ const copy = {
 
     <section class="preview-chat">
       <header class="preview-chat-header">
-        <div><Icon name="ph:sidebar-simple" /><Icon name="ph:moon" /><b>hi</b></div>
+        <div><Icon name="ph:sidebar-simple" /><Icon name="ph:moon" /><b>hi</b><Icon name="ph:git-branch" /></div>
         <div>
           <span class="preview-channel-status"><i></i>{copy.channelStatus}</span>
           <span class="preview-token"><Icon name="ph:circle" />297K Token</span>
@@ -164,9 +162,9 @@ const copy = {
 
     <aside class="preview-files preview-browser-panel">
       <div class="preview-tabs">
+        <span><Icon name="ph:house" /></span>
         <span><Icon name="ph:folder-simple" />Explorer</span>
         <span><Icon name="ph:terminal-window" />{copy.processesTab}</span>
-        <span><Icon name="ph:share-network" />{copy.herdrTab}</span>
         <span class="preview-tab-active"><Icon name="ph:globe" />{copy.browserTab} <Icon name="ph:x" /></span>
       </div>
       <div class="preview-browser-toolbar">

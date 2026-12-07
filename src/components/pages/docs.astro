@@ -8,6 +8,7 @@ import { credentialGuide, kimiCompatibilityNote, compactionNote, toolSelectionNo
 import { mcpAuthGuide, toolParameterNote } from "../../data/release-0.5.0";
 import { promptCacheNote } from "../../data/release-0.5.2";
 import { sessionSearchGuide, pendingRequestGuide, autoRetryGuide, imageInputGuide, cliHistoryGuide, chatNoticesGuide, providerDefaultsNote, sharedSettingsNote } from "../../data/release-0.6.0";
+import { projectGuide, branchGuide, panelGuide, filePreviewGuide, archiveGuide, mcpGuide, windowsMcpGuide, imageSizeGuide, openRouterGuide, usageGuide } from "../../data/release-0.7.0";
 import { BUNDLED_PI_VERSION, RELEASE_VERSION } from "../../data/release";
 import { whatsNew, advancedSettings, historyBackup } from "../../data/whats-new";
 import SettingsPreview from "../../components/SettingsPreview.astro";
@@ -26,6 +27,8 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
         <a href="#install">Download and install</a>
         <a href="#workspace">Main workspace</a>
         <a href="#session-search">Find a session</a>
+        <a href="#branch-navigation">Edit an earlier message</a>
+        <a href="#project-tabs">Manage project tabs</a>
         <a href="#session-recovery">Recover a session</a>
         <a href="#browser">Built-in browser</a>
         <a href="#herdr">Herdr Agent fleets</a>
@@ -156,8 +159,20 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
 
         <section id="session-search">
           <h2>Find a session</h2>
+          <p>{projectGuide}</p>
           <p>{sessionSearchGuide}</p>
           <p>{pendingRequestGuide}</p>
+        </section>
+
+        <section id="branch-navigation">
+          <h2>Edit an earlier message</h2>
+          <p>{branchGuide}</p>
+        </section>
+
+        <section id="project-tabs">
+          <h2>Manage project tabs</h2>
+          <p>{panelGuide}</p>
+          <p>{filePreviewGuide}</p>
         </section>
 
         <section id="session-recovery">
@@ -165,6 +180,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
           <p>If a session’s original project folder has moved or been deleted, open the session and use “Choose a new folder to continue” to pick an existing working directory.</p>
           <p>Desktop keeps the original session and creates a separate chat-only copy with its message branches and recorded tool output. To use tools in the copy, grant access from its tools menu. Messaging channels linked to the original session pause model requests while its folder is unavailable.</p>
           <p>If Desktop reports an incomplete last record, select “Create a copy from complete records” to recover the earlier history. If you repair the source file before confirming, choose the folder again to copy the repaired history.</p>
+          <p>{archiveGuide}</p>
         </section>
 
         <section id="browser">
@@ -322,10 +338,23 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
             {"screenshot" in feature && <ProductScreenshot name={feature.screenshot} alt={feature.title} />}
             <ol>{feature.steps.map((step) => <li>{step}</li>)}</ol>
             {feature.id === "auto-routing" && <p>{autoRetryGuide}</p>}
-            {feature.id === "mcp" && <ul>{mcpAuthGuide.map((item) => <li>{item}</li>)}</ul>}
+            {feature.id === "mcp" && (
+              <>
+                <p>{mcpGuide}</p>
+                <p>{windowsMcpGuide}</p>
+                <ul>{mcpAuthGuide.map((item) => <li>{item}</li>)}</ul>
+              </>
+            )}
+            {feature.id === "image-decision" && (
+              <>
+                <p>{imageSizeGuide}</p>
+                <p>{openRouterGuide}</p>
+              </>
+            )}
             {feature.id === "tool-history" && (
               <>
                 <p>{cliHistoryGuide}</p>
+                <p>{usageGuide}</p>
                 <div class="note-box">{toolSelectionNote}</div>
               </>
             )}

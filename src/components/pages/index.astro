@@ -33,8 +33,8 @@ const features: Feature[] = [
   {
     icon: "ph:chats-circle",
     title: "Conversations and tool history",
-    description: "Find a session by a phrase from a past reply, or return to one waiting for your input. Attach files, queue messages, and inspect earlier tool calls even after reopening or compacting a session.",
-    guides: [{ id: "session-search", title: "Find a session" }, toolHistory],
+    description: "Pick a project to see its sessions across Git worktrees. Pin the projects and chats you use most, search past replies, or open the branch tree to revise an earlier prompt.",
+    guides: [{ id: "session-search", title: "Find a session" }, { id: "branch-navigation", title: "Edit an earlier message" }, toolHistory],
   },
   { ...imageDecisions, guides: [{ id: imageDecisions.id, title: "Learn how to use it" }] },
   {
@@ -45,7 +45,8 @@ const features: Feature[] = [
   {
     icon: "ph:folder-simple",
     title: "A project-centered file experience",
-    description: "Manage Git branches and worktrees, recognize local Markdown paths, and use rich file actions while syntax highlighting, Mermaid, and KaTeX remain stable inside complex lists.",
+    description: "Arrange file and tool tabs in the right panel. When you switch back to a project, Desktop restores its open files and selects the panel you last used.",
+    guides: [{ id: "project-tabs", title: "Manage project tabs" }],
   },
   {
     icon: "ph:share-network",

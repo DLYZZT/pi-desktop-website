@@ -724,11 +724,17 @@ html.dark .app-preview {
   background: var(--preview-panel-strong);
 }
 
-.preview-day-label {
+.preview-project-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   margin: 7px 3px 3px;
   color: var(--preview-muted);
   font-size: 6.5px;
   font-weight: 650;
+}
+.preview-project-group span {
+  margin-left: auto;
 }
 
 .preview-session {
@@ -1084,7 +1090,7 @@ html.dark .app-preview {
 
 .preview-tabs {
   display: grid;
-  grid-template-columns: 58px 52px 46px minmax(0, 1fr);
+  grid-template-columns: auto auto auto minmax(0, 1fr);
   height: 29px;
   border-bottom: 1px solid var(--preview-line);
 }
@@ -1092,9 +1098,9 @@ html.dark .app-preview {
 .preview-tabs > span {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   min-width: 0;
-  padding: 0 7px;
+  padding: 0 4px;
   border-right: 1px solid var(--preview-line);
   color: var(--preview-muted);
   font-size: 6.5px;

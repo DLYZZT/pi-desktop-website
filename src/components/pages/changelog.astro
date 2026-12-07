@@ -7,10 +7,22 @@ import { releaseSummary as previousSummary, releaseFixes as previousFixes, crede
 import { releaseSummary as v050Summary, releaseFixes as v050Fixes, mcpAuthGuide, toolParameterNote } from "../../data/release-0.5.0";
 import { releaseSummary as v051Summary, releaseFixes as v051Fixes } from "../../data/release-0.5.1";
 import { releaseSummary as v052Summary, releaseFixes as v052Fixes, promptCacheNote, chatCompletionsNote } from "../../data/release-0.5.2";
-import { releaseSummary as currentSummary, releaseChanges, releaseFixes as currentFixes, upgradeNotes } from "../../data/release-0.6.0";
-import { RELEASE_ANCHOR, RELEASE_VERSION, RELEASE_URL } from "../../data/release";
+import * as v060 from "../../data/release-0.6.0";
+import * as v070 from "../../data/release-0.7.0";
+import { BUNDLED_PI_VERSION, RELEASE_ANCHOR, RELEASE_VERSION, RELEASE_URL } from "../../data/release";
 import { localizedPath } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const recentReleases = [
+  {
+    notes: v070, version: RELEASE_VERSION, piVersion: BUNDLED_PI_VERSION,
+    anchor: RELEASE_ANCHOR, url: RELEASE_URL, published: "2026-12-06T16:50:37-08:00",
+  },
+  {
+    notes: v060, version: "0.6.0", piVersion: "1.6.1",
+    anchor: "v0-6-0", url: "https://github.com/DLYZZT/pi-desktop/releases/tag/v0.6.0", published: "2026-11-28T01:19:34-08:00",
+  },
+];
 ---
 
 <BaseLayout
@@ -27,24 +39,26 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
     <div class="container">
       <div class="cl-list">
-        <article class="cl-card" id={RELEASE_ANCHOR}>
-          <div class="cl-head">
-            <span class="cl-tag" translate="no">v{RELEASE_VERSION}</span>
-            <span class="cl-latest">Latest</span>
-            <time class="cl-date" datetime="2026-11-28T01:19:34-08:00">2026-11-28</time>
-          </div>
-          <p>{currentSummary}</p>
-          <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />Features</h2>
-          <ul>{releaseChanges.map((item) => <li>{item}</li>)}</ul>
-          <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />Reliability improvements</h2>
-          <ul>{currentFixes.map((item) => <li>{item}</li>)}</ul>
-          <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />Upgrade notes</h2>
-          <ul>
-            {upgradeNotes.map((item) => <li>{item}</li>)}
-            <li><a href="https://github.com/earendil-works/pi/releases/tag/v1.6.1" target="_blank" rel="noopener noreferrer">Pi Coding Agent 1.6.1 release notes</a></li>
-          </ul>
-          <a class="btn btn-secondary" href={RELEASE_URL} target="_blank" rel="noopener noreferrer">Full release notes on GitHub<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
-        </article>
+        {recentReleases.map(({ notes, version, piVersion, anchor, url, published }) => (
+          <article class="cl-card" id={anchor}>
+            <div class="cl-head">
+              <span class="cl-tag" translate="no">v{version}</span>
+              {version === RELEASE_VERSION && <span class="cl-latest">Latest</span>}
+              <time class="cl-date" datetime={published}>{published.slice(0, 10)}</time>
+            </div>
+            <p>{notes.releaseSummary}</p>
+            <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />Features</h2>
+            <ul>{notes.releaseChanges.map((item) => <li>{item}</li>)}</ul>
+            <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />Reliability improvements</h2>
+            <ul>{notes.releaseFixes.map((item) => <li>{item}</li>)}</ul>
+            <h2><Icon class="cl-heading-dot" name="ph:circle-fill" aria-hidden="true" />Upgrade notes</h2>
+            <ul>
+              {notes.upgradeNotes.map((item) => <li>{item}</li>)}
+              <li><a href={`https://github.com/earendil-works/pi/releases/tag/v${piVersion}`} target="_blank" rel="noopener noreferrer">{`Pi Coding Agent ${piVersion} release notes`}</a></li>
+            </ul>
+            <a class="btn btn-secondary" href={url} target="_blank" rel="noopener noreferrer">Full release notes on GitHub<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+          </article>
+        ))}
 
         <article class="cl-card" id="v0-5-2">
           <div class="cl-head">
