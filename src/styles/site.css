@@ -275,8 +275,12 @@ html.dark .icon-moon {
     order: 3;
     width: 100%;
     overflow-x: auto;
+    white-space: nowrap;
     margin-left: 0;
   }
+}
+@media (max-width: 360px) {
+  :root { --anchor-offset: 162px; }
 }
 
 /* ---------- 按钮 ---------- */
@@ -1575,6 +1579,7 @@ html.dark .app-preview {
 }
 .footer ul a {
   color: var(--text-muted);
+  overflow-wrap: anywhere;
 }
 .footer ul a:hover {
   color: var(--accent);
@@ -1833,6 +1838,7 @@ html.dark .dl-badge {
   margin: 24px 0 8px;
 }
 .docs-article p, .docs-article li {
+  overflow-wrap: anywhere;
   font-size: 14.5px;
   color: var(--text-muted);
   line-height: 1.8;

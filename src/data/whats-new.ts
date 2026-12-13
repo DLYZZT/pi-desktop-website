@@ -1,3 +1,18 @@
+import { releaseHighlights as modelHighlights } from "./release-0.4.2";
+import { favoritesGuide, modelOrderGuide, modelSearchGuide } from "./release-0.8.0";
+
+export const modelGuides = modelHighlights.map((guide) =>
+  guide.id === "chat-models"
+    ? {
+        ...guide,
+        title: "Find and favorite models",
+        description: modelSearchGuide,
+        steps: [modelOrderGuide, favoritesGuide],
+        note: guide.steps[0],
+      }
+    : guide,
+);
+
 export const whatsNew = [
   {
     id: "auto-routing",

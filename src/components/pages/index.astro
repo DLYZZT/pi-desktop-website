@@ -1,8 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { releaseHighlights as modelGuides } from "../../data/release-0.4.2";
-import { whatsNew } from "../../data/whats-new";
+import { modelGuides, whatsNew } from "../../data/whats-new";
 import { BUNDLED_PI_VERSION, RELEASE_ANCHOR, RELEASE_VERSION } from "../../data/release";
 import AppPreview from "../../components/AppPreview.astro";
 import { localizedPath } from "../../i18n";
@@ -21,7 +20,7 @@ const features: Feature[] = [
   {
     icon: "ph:sliders-horizontal",
     title: "Models and providers",
-    description: "Sign in with an API key or subscription. Discover custom models, choose which appear in chat, map reasoning levels, and carry settings and sessions across provider renames.",
+    description: "Sign in with an API key or subscription. Search by model name, ID, or source. Star your favorite models to find them quickly in both chat and Settings.",
     guides: modelGuides,
   },
   {

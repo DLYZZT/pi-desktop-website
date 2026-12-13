@@ -3,14 +3,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import FaqItem from "../../components/FaqItem.astro";
 import ProductScreenshot from "../ProductScreenshot.astro";
 import { releaseHighlights, shellGuide, modelRecoveryGuide, openRouterNote } from "../../data/release-0.4.1";
-import { releaseHighlights as modelUpdates } from "../../data/release-0.4.2";
 import { credentialGuide, kimiCompatibilityNote, compactionNote, toolSelectionNote } from "../../data/release-0.4.3";
 import { mcpAuthGuide, toolParameterNote } from "../../data/release-0.5.0";
 import { promptCacheNote } from "../../data/release-0.5.2";
 import { sessionSearchGuide, pendingRequestGuide, autoRetryGuide, imageInputGuide, cliHistoryGuide, chatNoticesGuide, providerDefaultsNote, sharedSettingsNote } from "../../data/release-0.6.0";
 import { projectGuide, branchGuide, panelGuide, filePreviewGuide, archiveGuide, mcpGuide, windowsMcpGuide, imageSizeGuide, openRouterGuide, usageGuide } from "../../data/release-0.7.0";
+import { autoGuide, browserGuide, codemodeGuide, downloadGuide, extensionGuide, googleSignInNote, mcpCompatibilityGuide, mcpDiscoveryGuide, pluginGuide, radiusGuide, skillPaths } from "../../data/release-0.8.0";
 import { BUNDLED_PI_VERSION, RELEASE_VERSION } from "../../data/release";
-import { whatsNew, advancedSettings, historyBackup } from "../../data/whats-new";
+import { modelGuides, whatsNew, advancedSettings, historyBackup } from "../../data/whats-new";
 import SettingsPreview from "../../components/SettingsPreview.astro";
 import { localizedPath } from "../../i18n";
 
@@ -35,7 +35,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
         <a href="#processes">Managed processes</a>
         <a href="#agent-shell">{releaseHighlights[0].title}</a>
         <a href="#models">Configure models</a>
-        {modelUpdates.map((feature) => <a href={`#${feature.id}`}>{feature.title}</a>)}
+        {modelGuides.map((feature) => <a href={`#${feature.id}`}>{feature.title}</a>)}
         <a href="#model-recovery">{releaseHighlights[1].title}</a>
         {whatsNew.map((feature) => <a href={`#${feature.id}`}>{feature.title}</a>)}
         <a href="#advanced-models">Advanced model settings</a>
@@ -204,6 +204,8 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
           </div>
 
           <ProductScreenshot name="app-browser" alt="Built-in browser" />
+          <p>{browserGuide}</p>
+          <p>{downloadGuide}</p>
 
           <h3>Manage browser permissions</h3>
           <p>Open Settings → Browser to manage global defaults and persistent policies for individual sessions. Grants from the authorization dialog are temporary for the current session and can be revoked at any time.</p>
@@ -306,15 +308,16 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
 
           <h3>Use OAuth</h3>
           <ol><li>Choose a provider that supports OAuth.</li><li>Select Sign in and complete authorization in your browser.</li><li>Return to the app and confirm the provider shows as connected. Signing in or out automatically synchronizes the model state.</li></ol>
+          <p>{googleSignInNote}</p>
 
           <h3>Use a compatible custom service</h3>
           <p>For self-hosted services compatible with the OpenAI, Anthropic, or Google API, add a custom provider and enter its Base URL, API type, API key, and model information. Use this only when a standard provider does not meet your needs.</p>
-          <p><a href="#model-discovery">{modelUpdates[0].title}</a> · <a href="#chat-models">{modelUpdates[1].title}</a> · <a href="#reasoning-mapping">{modelUpdates[2].title}</a> · <a href="#provider-renaming">{modelUpdates[3].title}</a></p>
+          <p>{modelGuides.map((guide, index) => <>{index > 0 && " · "}<a href={`#${guide.id}`}>{guide.title}</a></>)}</p>
 
           <div class="note-box"><b>Connection failed?</b> Check that the API key is complete, your account has credits, and your network can reach the provider. Then use the model card's Test action to see the provider error. If credentials were saved but model synchronization failed, the app shows a clear warning while keeping the credentials.</div>
         </section>
 
-        {modelUpdates.map((feature) => (
+        {modelGuides.map((feature) => (
           <section id={feature.id}>
             <h2>{feature.title}</h2>
             <p>{feature.description}</p>
@@ -325,6 +328,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
 
         <section id="model-recovery">
           <h2>{releaseHighlights[1].title}</h2>
+          <p>{radiusGuide}</p>
           <div class="note-box">{modelRecoveryGuide[0]}</div>
           <ol>{modelRecoveryGuide.slice(1).map((item) => <li>{item}</li>)}</ol>
           <p>{openRouterNote}</p>
@@ -337,9 +341,16 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
             {feature.id === "mcp" && <div class="note-box">{releaseHighlights[2].description}</div>}
             {"screenshot" in feature && <ProductScreenshot name={feature.screenshot} alt={feature.title} />}
             <ol>{feature.steps.map((step) => <li>{step}</li>)}</ol>
-            {feature.id === "auto-routing" && <p>{autoRetryGuide}</p>}
+            {feature.id === "auto-routing" && (
+              <>
+                <p>{autoGuide}</p>
+                <p>{autoRetryGuide}</p>
+              </>
+            )}
             {feature.id === "mcp" && (
               <>
+                <p>{mcpDiscoveryGuide}</p>
+                <p>{mcpCompatibilityGuide}</p>
                 <p>{mcpGuide}</p>
                 <p>{windowsMcpGuide}</p>
                 <ul>{mcpAuthGuide.map((item) => <li>{item}</li>)}</ul>
@@ -353,6 +364,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
             )}
             {feature.id === "tool-history" && (
               <>
+                <p>{codemodeGuide}</p>
                 <p>{cliHistoryGuide}</p>
                 <p>{usageGuide}</p>
                 <div class="note-box">{toolSelectionNote}</div>
@@ -374,7 +386,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
           <ProductScreenshot name="app-skill" alt="Skills settings" />
           <ol><li>Choose a project, then open Settings → Skills.</li><li>Select an installed Skill and use the switch to control whether it is visible to the model.</li><li>To add one, select Add skill, search by name, choose Global or Current project, and install.</li><li>Edit the content only when you need custom instructions, then save your changes.</li></ol>
           <div class="note-box"><b>Installation retry:</b> Normal installs use npm's default concurrency and cache. On a network error, timeout, or npm cache-lock failure, the app automatically retries once with a temporary isolated cache.</div>
-          <div class="note-box"><b>Tip:</b> Use Global for reusable Skills and Current project for repository-specific Skills.</div>
+          <div class="note-box"><b>Tip:</b> {skillPaths}</div>
         </section>
 
         <section id="plugins">
@@ -383,8 +395,9 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
           <p>The Plugins page lets you configure a source, installation scope, and enabled state.</p>
           <div class="note-box">{toolParameterNote}</div>
           <SettingsPreview section="plugins" />
-          <ol><li>Choose a project, then open Settings → Plugins.</li><li>Select Add plugin and enter an npm package, Git repository, or absolute local path.</li><li>Choose Global or Current project, then install.</li><li>Enable, disable, update, or remove Plugins from the installed list.</li><li>After changing Plugin settings, reload the current session.</li></ol>
+          <ol><li>Choose a project, then open Settings → Plugins.</li><li>Select Add plugin and enter an npm package, Git repository, or absolute local path.</li><li>Choose Global or Current project, then install.</li><li>Enable, disable, update, or remove Plugins from the installed list.</li><li>{pluginGuide}</li></ol>
           <div class="note-box"><b>Important:</b> Plugins can execute code. Install only from sources you trust.</div>
+          <p>{extensionGuide}</p>
         </section>
 
         <section id="channels">
