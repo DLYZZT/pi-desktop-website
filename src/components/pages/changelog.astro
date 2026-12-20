@@ -10,14 +10,19 @@ import { releaseSummary as v052Summary, releaseFixes as v052Fixes, promptCacheNo
 import * as v060 from "../../data/release-0.6.0";
 import * as v070 from "../../data/release-0.7.0";
 import * as v080 from "../../data/release-0.8.0";
+import * as v090 from "../../data/release-0.9.0";
 import { BUNDLED_PI_VERSION, RELEASE_ANCHOR, RELEASE_VERSION, RELEASE_URL } from "../../data/release";
 import { localizedPath } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const recentReleases = [
   {
-    notes: v080, version: RELEASE_VERSION, piVersion: BUNDLED_PI_VERSION,
-    anchor: RELEASE_ANCHOR, url: RELEASE_URL, published: "2026-12-12T19:50:52-08:00",
+    notes: v090, version: RELEASE_VERSION, piVersion: BUNDLED_PI_VERSION,
+    anchor: RELEASE_ANCHOR, url: RELEASE_URL, published: "2026-12-20T14:58:32Z",
+  },
+  {
+    notes: v080, version: "0.8.0", piVersion: "1.10.0",
+    anchor: "v0-8-0", url: "https://github.com/DLYZZT/pi-desktop/releases/tag/v0.8.0", published: "2026-12-12T19:50:52-08:00",
   },
   {
     notes: v070, version: "0.7.0", piVersion: "1.8.0",

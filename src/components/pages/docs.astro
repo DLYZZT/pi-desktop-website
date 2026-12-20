@@ -9,6 +9,7 @@ import { promptCacheNote } from "../../data/release-0.5.2";
 import { sessionSearchGuide, pendingRequestGuide, autoRetryGuide, imageInputGuide, cliHistoryGuide, chatNoticesGuide, providerDefaultsNote, sharedSettingsNote } from "../../data/release-0.6.0";
 import { projectGuide, branchGuide, panelGuide, filePreviewGuide, archiveGuide, mcpGuide, windowsMcpGuide, imageSizeGuide, openRouterGuide, usageGuide } from "../../data/release-0.7.0";
 import { autoGuide, browserGuide, codemodeGuide, downloadGuide, extensionGuide, googleSignInNote, mcpCompatibilityGuide, mcpDiscoveryGuide, pluginGuide, radiusGuide, skillPaths } from "../../data/release-0.8.0";
+import { agentLaunchGuide, herdrUpgradeGuide, herdrUpgradeNote, herdrViewGuide, localTerminalGuide, terminalPermissionsNote, unifiedTerminalGuide } from "../../data/release-0.9.0";
 import { BUNDLED_PI_VERSION, RELEASE_VERSION } from "../../data/release";
 import { modelGuides, whatsNew, advancedSettings, historyBackup } from "../../data/whats-new";
 import SettingsPreview from "../../components/SettingsPreview.astro";
@@ -26,6 +27,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
       <aside class="docs-side" aria-label="User guide contents">
         <a href="#install">Download and install</a>
         <a href="#workspace">Main workspace</a>
+        <a href="#terminal">Terminal workspace</a>
         <a href="#session-search">Find a session</a>
         <a href="#branch-navigation">Edit an earlier message</a>
         <a href="#project-tabs">Manage project tabs</a>
@@ -60,7 +62,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
 
         <section id="install">
           <h2>Download and install</h2>
-          <p>Open the <a href={localizedPath("en", "download/")}>download page</a>{`. The site highlights the package that matches your system. The v${RELEASE_VERSION} desktop packages include Pi Coding Agent ${BUNDLED_PI_VERSION} and Herdr v0.8.2. Normal use does not require a separate Pi CLI installation.`}</p>
+          <p>Open the <a href={localizedPath("en", "download/")}>download page</a>{`. The site highlights the package that matches your system. The v${RELEASE_VERSION} desktop packages include Pi Coding Agent ${BUNDLED_PI_VERSION} and Herdr v0.9.5. Normal use does not require a separate Pi CLI installation.`}</p>
 
           <div id="requirements" class="guide-grid guide-grid-three">
             <article class="guide-card"><h3>macOS</h3><p>Choose arm64 for Apple Silicon (M-series) or x64 for an Intel Mac. Open the DMG and drag the app to Applications.</p></article>
@@ -106,8 +108,8 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
               <ul><li>Send prompts and read streaming replies</li><li>Inspect reasoning and tool-call results</li><li>Choose the model, reasoning level, and tool preset</li><li>Drag, paste, or attach any file, or reference project files with <code>@</code></li></ul>
             </article>
             <article class="guide-card">
-              <h3>Right: files, processes, Herdr, and browser</h3>
-              <ul><li>Browse files in the current project</li><li>Open several files in tabs</li><li>Preview code, Markdown, diagrams, and documents</li><li>Inspect and control managed processes and redacted logs</li><li>Observe Herdr pane output and take keyboard control when needed</li><li>Open real pages shared with the Agent</li><li>Drag dividers to resize panels</li></ul>
+              <h3>Right: files, Terminal, processes, Herdr, and browser</h3>
+              <ul><li>Browse files in the current project</li><li>Open several files in tabs</li><li>Preview code, Markdown, diagrams, and documents</li><li>Open local Shell and Herdr Agent tabs in the Terminal panel</li><li>Inspect and control managed processes and redacted logs</li><li>Observe Agent output and take keyboard control when needed</li><li>Open real pages shared with the Agent</li><li>Drag dividers to resize panels</li></ul>
             </article>
           </div>
 
@@ -155,6 +157,28 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
           </ul>
           <div class="note-box"><b>Thinking-block preference:</b> When you expand or collapse a thinking block, the app remembers that choice for the current session. New blocks inherit the latest state, isolated from other sessions.</div>
           <div class="note-box"><b>Content presentation:</b> Mermaid fences show the rendered diagram by default after streaming, with Source view and failure fallback preserved. Multiline notifications and long unspaced text wrap fully. Display math inside lists preserves indentation, so later headings, tables, and bold text are not misparsed as formulas.</div>
+        </section>
+
+        <section id="terminal">
+          <h2>Use the Terminal workspace</h2>
+          <p class="guide-path"><b>Open</b><span>Terminal</span></p>
+          <p>{unifiedTerminalGuide}</p>
+
+          <h3>Manage local Shell tabs</h3>
+          <ol>
+            <li>Open the Terminal panel and use the + menu to create a local Shell tab.</li>
+            <li>{localTerminalGuide}</li>
+            <li>Keep the panel open when switching sessions. A worktree with an open terminal stays protected from deletion.</li>
+          </ol>
+
+          <h3>Start an installed Agent</h3>
+          <ol>
+            <li>{agentLaunchGuide}</li>
+            <li>Watch the Agent in read-only mode first, then select the takeover control before sending keyboard input.</li>
+            <li>{herdrViewGuide}</li>
+          </ol>
+
+          <div class="note-box"><b>Terminal permissions:</b> {terminalPermissionsNote}</div>
         </section>
 
         <section id="session-search">
@@ -218,13 +242,13 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
         <section id="herdr">
           <h2>Use Herdr Agent fleets</h2>
           <p class="guide-path"><b>Open</b><span>Settings</span><i>→</i><span>Herdr</span></p>
-          <p>Pi Agent Desktop uses Herdr v0.8.2 / protocol 20 to manage local Agent fleets. Pi can use <code>herdr_*</code> tools from the original conversation, while the title bar shows Fleet status and the right-side Herdr terminal supports observation, troubleshooting, and explicit takeover.</p>
+          <p>Pi Agent Desktop uses Herdr v0.9.5 / protocol 22 to manage local Agent fleets. Pi can use <code>herdr_*</code> tools from the original conversation, while the title bar shows Fleet status and the shared Terminal panel supports observation, troubleshooting, and explicit takeover.</p>
 
           <ProductScreenshot name="app-herdr" alt="Herdr Agent fleets" />
 
           <h3>Prepare the Herdr runtime</h3>
           <ol>
-            <li>On macOS, Linux, or Windows x64, open Settings → Developer Tools and find Herdr. An integrity-verified v0.8.2 runtime is bundled, so you can install, update, repair, or remove the private runtime without a separate network download.</li>
+            <li>On macOS, Linux, or Windows x64, open Settings → Developer Tools and find Herdr. An integrity-verified v0.9.5 runtime is bundled, so you can install, update, repair, or remove the private runtime without a separate network download.</li>
             <li>Open Settings → Herdr, enable the integration, choose Attach or Managed mode, enter a Herdr Session name, and optionally enable automatic connection.</li>
             <li>Attach connects to a system Herdr server that you start and stop yourself; Pi Desktop never stops it. Managed starts, monitors, and restarts Pi Desktop's private server within limits.</li>
             <li>Managed stops its private server when Herdr is disabled, the mode changes, the runtime is removed, or the app exits. It never takes over or terminates an external Herdr.</li>
@@ -238,13 +262,14 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
             <li>Managed mode discovers common Agent CLIs only in fixed allowlisted locations and places only permitted Agent commands in the launcher overlay. It never runs a login shell, reads shell profiles, installs from the network, or recursively scans the home directory.</li>
             <li><code>missing-locally</code> means only that Desktop did not find the CLI in a supported local directory. In Attach mode, the external Herdr Session still returns the authoritative launch result.</li>
             <li>Pi Sessions and Herdr Sessions are independent. Herdr prompts are not written to Pi session history or compaction summaries.</li>
+            <li>{herdrUpgradeGuide}</li>
           </ul>
 
           <h3>Observe and take over a terminal</h3>
           <ul>
-            <li>The right-side Herdr terminal supports ANSI output, auto-fit sizing, read-only observation, explicit keyboard takeover, input throttling, reconnection, and bounded buffering.</li>
-            <li>Closing the terminal view does not close the Herdr pane or Agent. You can choose whether closing the view releases terminal control.</li>
-            <li>Closing a workspace, pane, or Agent requires local confirmation. Herdr v0.8.2 cannot stop only an Agent, so Close Agent explicitly closes its pane and every process inside it.</li>
+            <li>The shared Terminal panel supports ANSI output, auto-fit sizing, read-only observation, explicit keyboard takeover, input throttling, reconnection, and bounded buffering.</li>
+            <li>Closing the Terminal view does not close the Herdr pane or Agent. You can choose whether closing the view releases terminal control.</li>
+            <li>Closing a workspace, pane, or Agent requires local confirmation. Herdr v0.9.5 cannot stop only an Agent, so Close Agent explicitly closes its containing pane.</li>
             <li>On Windows x64, native Job Objects contain terminal child processes and provide bounded cleanup after app or terminal failure.</li>
           </ul>
 
@@ -435,7 +460,8 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
           <p>On Windows, Git Bash is recognized from its installation layout together with the colocated Git version, so custom Git for Windows directories and versioned PortableGit folders work correctly.</p>
           <p>{shellGuide[1]}</p>
           <h3>Manage the Herdr runtime</h3>
-          <p>macOS, Linux, and Windows x64 packages include integrity-verified Herdr v0.8.2. Developer Tools shows the bundled and installed versions plus private disk usage, and lets you install, update, repair, or remove the private runtime from the bundled copy without downloading Herdr separately.</p>
+          <p>macOS, Linux, and Windows x64 packages include integrity-verified Herdr v0.9.5. Developer Tools shows the bundled and installed versions plus private disk usage, and lets you install, update, repair, or remove the private runtime from the bundled copy without downloading Herdr separately.</p>
+          <p>{herdrUpgradeNote}</p>
           <p>Herdr versions arrive with Pi Desktop updates. Removing the private runtime does not delete Herdr Sessions or the recovery copy bundled inside the app.</p>
           <div class="note-box"><b>You do not need everything:</b> Leave healthy tools alone. Managed tools stay in Pi Desktop's private directory and do not change the system PATH.</div>
         </section>
@@ -489,7 +515,7 @@ const repoUrl = "https://github.com/DLYZZT/pi-desktop";
             <p>Confirm that the platform is supported and a trusted project folder is selected. Windows requires Windows 11 x64. If the UI reports a helper, owner-identity, or crash-reaper problem, follow its restart or reinstall guidance and export diagnostics when needed.</p>
           </FaqItem>
           <FaqItem summary="Why can’t I find or connect to Herdr?">
-            <p>Herdr supports macOS arm64 / x64, Linux x64, and Windows x64. Windows ARM64, Windows Server, and 32-bit Windows are not supported. Install or repair bundled Herdr v0.8.2 under Settings → Developer Tools, then check the mode, Session name, and connection status under Settings → Herdr.</p>
+            <p>Herdr supports macOS arm64 / x64, Linux x64, and Windows x64. Windows ARM64, Windows Server, and 32-bit Windows are not supported. Install or repair bundled Herdr v0.9.5 under Settings → Developer Tools, then check the mode, Session name, and connection status under Settings → Herdr.</p>
           </FaqItem>
           <FaqItem summary="Why is the top menu bar missing on Windows or Linux?">
             <p>v0.2.3 hides the top menu bar by default for a more integrated app surface; commands and shortcuts are unchanged. Press <code>Alt</code> to reveal it temporarily. The macOS menu bar remains at the top of the system screen.</p>
