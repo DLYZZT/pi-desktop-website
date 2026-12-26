@@ -25,7 +25,8 @@ export const onRequest = defineMiddleware(async ({ url }, next) => {
   const translate = (value: string) => {
     const phrase = value.trim();
     if (!phrase || !dictionary[phrase]) return value;
-    return value.replace(phrase, dictionary[phrase]);
+    // Keep literal dollar signs in translated LaTeX delimiters such as $$…$$.
+    return value.replace(phrase, () => dictionary[phrase]);
   };
 
   $("*").contents().each((_, node) => {
